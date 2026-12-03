@@ -26,7 +26,7 @@ def split(docs: list[Document]) -> list[Document]:
     """Step B: cut the pages into smaller overlapping chunks."""
     splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=80)
     return splitter.split_documents(docs)
-    raise NotImplementedError
+    
 
 
 def build_retriever(embeddings=None, k: int = 3):
@@ -35,4 +35,4 @@ def build_retriever(embeddings=None, k: int = 3):
     chunks = split(load_runbook())
     store = InMemoryVectorStore.from_documents(chunks, embeddings or get_embeddings())
     return store.as_retriever(search_kwargs={"k": k})
-    raise NotImplementedError
+    
